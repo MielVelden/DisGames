@@ -1,8 +1,39 @@
-node_modules
-dist
-.git
-*.log
+# secrets (keep the example template)
 .env
 .env.*
+*.pem
+*.key
+!.example.env
+
+# vcs / CI
+.git
+.gitignore
+.github
+
+# deps and build output (rebuilt inside the image)
+node_modules
+dist
 coverage
 .nyc_output
+
+# logs and OS junk
+*.log
+.DS_Store
+
+# editor / AI tooling
+.vscode
+.idea
+.claude
+.tokensave
+CLAUDE.md
+
+# docs and dev-only files the runtime doesn't need
+*.md
+docs
+tests
+todos
+
+# docker files themselves (docker/entrypoint.sh IS needed, so the docker/ dir stays)
+Dockerfile
+docker-compose*.yml
+.dockerignore
