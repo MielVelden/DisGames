@@ -2,9 +2,9 @@ import { CardDecorationEnum } from "../../interfaces/enums/application/CardDecor
 import { LanguageEnum, StylePriorityEnum, StyleSlotEnum, StyleIdEnum } from "../../interfaces/enums";
 import { StylePresetModule } from "../../interfaces/domain/StylePreset";
 import { MultiLingualString } from "../../utils/i18n/MultiLingualString";
-import { shiftMonthDay, thanksgiving } from "../../utils/helpers/HolidayDates";
+import { thanksgiving } from "../../utils/helpers/HolidayDates";
 
-// US Thanksgiving, the 4th Thursday of November: Monday to Thursday of that week.
+// US Thanksgiving, the 4th Thursday of November.
 export default {
     config: {
         id: StyleIdEnum.THANKSGIVING,
@@ -16,7 +16,7 @@ export default {
             [LanguageEnum.PT]: "Dia de Ação de Graças",
         }),
         languages: [LanguageEnum.EN],
-        windows: year => [{ from: shiftMonthDay(year, thanksgiving(year), -3), to: thanksgiving(year) }],
+        windows: year => [{ from: thanksgiving(year), to: thanksgiving(year) }],
         priority: StylePriorityEnum.SEASONAL,
         theme: {
             accentColor: 0xd35400,

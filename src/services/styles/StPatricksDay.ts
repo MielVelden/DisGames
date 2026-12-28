@@ -14,7 +14,7 @@ export default {
             [LanguageEnum.PT]: "Dia de São Patrício",
         }),
         languages: [LanguageEnum.EN],
-        windows: [{ from: { month: 3, day: 15 }, to: { month: 3, day: 17 } }],
+        windows: [{ from: { month: 3, day: 17 }, to: { month: 3, day: 17 } }],
         priority: StylePriorityEnum.SEASONAL,
         theme: {
             accentColor: 0x2ecc71,

@@ -2,9 +2,9 @@ import { CardDecorationEnum } from "../../interfaces/enums/application/CardDecor
 import { LanguageEnum, StylePriorityEnum, StyleSlotEnum, StyleIdEnum } from "../../interfaces/enums";
 import { StylePresetModule } from "../../interfaces/domain/StylePreset";
 import { MultiLingualString } from "../../utils/i18n/MultiLingualString";
-import { lunarNewYear, shiftMonthDay } from "../../utils/helpers/HolidayDates";
+import { lunarNewYear } from "../../utils/helpers/HolidayDates";
 
-// New Year's Eve through the third day of the new year. Dates come from a lookup table.
+// The first day of the lunar year. Dates come from a lookup table.
 export default {
     config: {
         id: StyleIdEnum.LUNAR_NEW_YEAR,
@@ -17,7 +17,7 @@ export default {
         }),
         windows: year => {
             const day = lunarNewYear(year);
-            return day ? [{ from: shiftMonthDay(year, day, -1), to: shiftMonthDay(year, day, 3) }] : [];
+            return day ? [{ from: day, to: day }] : [];
         },
         priority: StylePriorityEnum.SEASONAL,
         theme: {

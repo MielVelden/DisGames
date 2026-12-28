@@ -3,7 +3,7 @@ import { LanguageEnum, StylePriorityEnum, StyleSlotEnum, StyleIdEnum } from "../
 import { StylePresetModule } from "../../interfaces/domain/StylePreset";
 import { MultiLingualString } from "../../utils/i18n/MultiLingualString";
 
-// Sits inside the Christmas window; HOLIDAY outranks SEASONAL, so it takes over for two days.
+// 31 December and 1 January.
 export default {
     config: {
         id: StyleIdEnum.NEW_YEARS_EVE,

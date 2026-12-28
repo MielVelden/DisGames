@@ -13,7 +13,7 @@ export default {
             [LanguageEnum.DE]: "Halloween",
             [LanguageEnum.PT]: "Halloween",
         }),
-        windows: [{ from: { month: 10, day: 24 }, to: { month: 11, day: 1 } }],
+        windows: [{ from: { month: 10, day: 31 }, to: { month: 10, day: 31 } }],
         priority: StylePriorityEnum.SEASONAL,
         theme: {
             accentColor: 0xe67e22,
