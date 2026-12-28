@@ -19,6 +19,7 @@ export enum EnvConfigEnum {
     OLLAMA_BASE_URL = "OLLAMA_BASE_URL",
     OLLAMA_MODEL = "OLLAMA_MODEL",
     MAPILLARY_ACCESS_TOKEN = "MAPILLARY_ACCESS_TOKEN",
+    BACKUP_DIR = "BACKUP_DIR",
 }
 
 const configTypeDefaults = {
@@ -42,6 +43,7 @@ const configTypeDefaults = {
     [EnvConfigEnum.OLLAMA_BASE_URL]: "http://localhost:11434",
     [EnvConfigEnum.OLLAMA_MODEL]: "llama3.2",
     [EnvConfigEnum.MAPILLARY_ACCESS_TOKEN]: "",
+    [EnvConfigEnum.BACKUP_DIR]: "",
 } as const satisfies Record<EnvConfigEnum, boolean | number | string | string[]>;
 
 type ConfigTypeDefaults = typeof configTypeDefaults;

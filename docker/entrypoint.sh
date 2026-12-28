@@ -28,6 +28,10 @@ if [ "$DB_HOST" = "127.0.0.1" ] || [ "$DB_HOST" = "localhost" ]; then
         mariadb-install-db --user=mysql --datadir="$DATA_DIR" >/dev/null
     fi
 
+    # The socket folder is normally created by the service manager, which a container does not have
+    mkdir -p /run/mysqld
+    chown mysql:mysql /run/mysqld
+
     echo "Starting bundled MySQL server..."
     mysqld --user=mysql --datadir="$DATA_DIR" --bind-address=127.0.0.1 &
 
@@ -42,11 +46,12 @@ if [ "$DB_HOST" = "127.0.0.1" ] || [ "$DB_HOST" = "localhost" ]; then
         FLUSH PRIVILEGES;
 SQL
 
-    if [ -f /app/src/db/schema.sql ]; then
+    if [ -f /app/src/db/schema/schema.sql ]; then
         TABLE_COUNT=$(mysql -uroot -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='${DB_NAME}';")
         if [ "$TABLE_COUNT" -eq 0 ]; then
             echo "Importing initial schema..."
-            mysql -uroot "${DB_NAME}" < /app/src/db/schema.sql
+            # The schema is dumped from MySQL 8, whose default collation MariaDB 10.11 does not know
+            sed 's/utf8mb4_0900_ai_ci/utf8mb4_general_ci/g' /app/src/db/schema/schema.sql | mysql -uroot "${DB_NAME}"
         fi
     fi
 else

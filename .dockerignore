@@ -16,6 +16,9 @@ dist
 coverage
 .nyc_output
 
+# database dumps
+backup
+
 # logs and OS junk
 *.log
 .DS_Store
