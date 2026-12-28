@@ -134,6 +134,9 @@ dist
 
 temp/
 
+# database dumps
+/backup/
+
 .DS_Store
 
 config.json

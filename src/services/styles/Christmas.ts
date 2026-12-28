@@ -13,7 +13,7 @@ export default {
             [LanguageEnum.DE]: "Weihnachten",
             [LanguageEnum.PT]: "Natal",
         }),
-        windows: [{ from: { month: 12, day: 15 }, to: { month: 1, day: 2 } }],
+        windows: [{ from: { month: 12, day: 25 }, to: { month: 12, day: 26 } }],
         priority: StylePriorityEnum.SEASONAL,
         theme: {
             accentColor: 0xc0392b,

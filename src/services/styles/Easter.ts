@@ -4,7 +4,7 @@ import { StylePresetModule } from "../../interfaces/domain/StylePreset";
 import { MultiLingualString } from "../../utils/i18n/MultiLingualString";
 import { easterSunday, shiftMonthDay } from "../../utils/helpers/HolidayDates";
 
-// Good Friday to Easter Monday (Western Easter).
+// Easter Sunday and Easter Monday (Western Easter).
 export default {
     config: {
         id: StyleIdEnum.EASTER,
@@ -15,7 +15,7 @@ export default {
             [LanguageEnum.DE]: "Ostern",
             [LanguageEnum.PT]: "Páscoa",
         }),
-        windows: year => [{ from: shiftMonthDay(year, easterSunday(year), -2), to: shiftMonthDay(year, easterSunday(year), 1) }],
+        windows: year => [{ from: easterSunday(year), to: shiftMonthDay(year, easterSunday(year), 1) }],
         priority: StylePriorityEnum.SEASONAL,
         theme: {
             accentColor: 0xf9c74f,

@@ -37,18 +37,24 @@ export default function registerStyleServiceTests(runner: TestRunner): void {
                 }
             },
             {
-                name: 'Christmas window wraps New Year',
+                name: 'presets are only active on the holiday itself',
                 testFunction: async () => {
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(12, 25)).presetId, StyleIdEnum.CHRISTMAS);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(1, 2)).presetId, StyleIdEnum.CHRISTMAS);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(1, 3)).presetId, null);
+                    const active = (month: number, date: number) => StyleService.resolve(server(LanguageEnum.EN), day(month, date)).presetId;
+                    AssertionHelpers.assertEqual(active(12, 24), null);
+                    AssertionHelpers.assertEqual(active(12, 25), StyleIdEnum.CHRISTMAS);
+                    AssertionHelpers.assertEqual(active(12, 26), StyleIdEnum.CHRISTMAS);
+                    AssertionHelpers.assertEqual(active(12, 27), null);
+                    AssertionHelpers.assertEqual(active(10, 30), null);
+                    AssertionHelpers.assertEqual(active(10, 31), StyleIdEnum.HALLOWEEN);
+                    AssertionHelpers.assertEqual(active(11, 1), null);
                 }
             },
             {
                 name: 'Sinterklaas only applies to Dutch servers',
                 testFunction: async () => {
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(11, 20)).presetId, StyleIdEnum.SINTERKLAAS);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(11, 20)).presetId, null);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(12, 5)).presetId, StyleIdEnum.SINTERKLAAS);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(12, 5)).presetId, null);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(12, 4)).presetId, null);
                 }
             },
             {
@@ -69,19 +75,17 @@ export default function registerStyleServiceTests(runner: TestRunner): void {
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(11, 26)).presetId, StyleIdEnum.THANKSGIVING);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.DE), day(11, 26)).presetId, null);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(11, 27)).presetId, StyleIdEnum.BLACK_FRIDAY);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.DE), day(11, 30)).presetId, StyleIdEnum.BLACK_FRIDAY);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.DE), day(12, 1)).presetId, null);
-                    // Sinterklaas (cultural) still wins on Dutch servers
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(11, 27)).presetId, StyleIdEnum.SINTERKLAAS);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.DE), day(11, 28)).presetId, null);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.DE), day(11, 27)).presetId, StyleIdEnum.BLACK_FRIDAY);
                 }
             },
             {
-                name: "New Year's Eve beats Christmas, which resumes on 2 January",
+                name: "New Year's Eve window wraps New Year",
                 testFunction: async () => {
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(12, 30)).presetId, StyleIdEnum.CHRISTMAS);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(12, 30)).presetId, null);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(12, 31)).presetId, StyleIdEnum.NEW_YEARS_EVE);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(1, 1, 2027)).presetId, StyleIdEnum.NEW_YEARS_EVE);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(1, 2, 2027)).presetId, StyleIdEnum.CHRISTMAS);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(1, 2, 2027)).presetId, null);
                 }
             },
             {
@@ -89,18 +93,18 @@ export default function registerStyleServiceTests(runner: TestRunner): void {
                 testFunction: async () => {
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(2, 6, 2027)).presetId, StyleIdEnum.LUNAR_NEW_YEAR);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(2, 8, 2027)).presetId, StyleIdEnum.CARNIVAL);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(2, 8, 2027)).presetId, StyleIdEnum.LUNAR_NEW_YEAR);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(2, 8, 2027)).presetId, null);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(2, 10, 2027)).presetId, null);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.ES), day(2, 14, 2027)).presetId, StyleIdEnum.VALENTINES_DAY);
                 }
             },
             {
-                name: "St. Patrick's Day (English) and Easter weekend",
+                name: "St. Patrick's Day (English) and Easter Sunday and Monday",
                 testFunction: async () => {
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.EN), day(3, 17, 2027)).presetId, StyleIdEnum.ST_PATRICKS_DAY);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(3, 17, 2027)).presetId, null);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(3, 25, 2027)).presetId, null);
-                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(3, 26, 2027)).presetId, StyleIdEnum.EASTER);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(3, 27, 2027)).presetId, null);
+                    AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.NL), day(3, 28, 2027)).presetId, StyleIdEnum.EASTER);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.DE), day(3, 29, 2027)).presetId, StyleIdEnum.EASTER);
                     AssertionHelpers.assertEqual(StyleService.resolve(server(LanguageEnum.DE), day(3, 30, 2027)).presetId, null);
                 }

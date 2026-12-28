@@ -11,6 +11,7 @@ services:
     volumes:
       - game_images:/app/images/games
       - mysql_data:/var/lib/mysql
+      - ${BACKUP_HOST_PATH:-./backup}:/app/backup
 
 volumes:
   game_images:

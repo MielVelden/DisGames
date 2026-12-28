@@ -14,7 +14,7 @@ export default {
             [LanguageEnum.PT]: "Sinterklaas",
         }),
         languages: [LanguageEnum.NL],
-        windows: [{ from: { month: 11, day: 15 }, to: { month: 12, day: 5 } }],
+        windows: [{ from: { month: 12, day: 5 }, to: { month: 12, day: 5 } }],
         priority: StylePriorityEnum.CULTURAL,
         theme: {
             accentColor: 0xd62828,

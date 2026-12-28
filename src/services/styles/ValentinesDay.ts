@@ -3,7 +3,7 @@ import { LanguageEnum, StylePriorityEnum, StyleSlotEnum, StyleIdEnum } from "../
 import { StylePresetModule } from "../../interfaces/domain/StylePreset";
 import { MultiLingualString } from "../../utils/i18n/MultiLingualString";
 
-// HOLIDAY so it wins the days it shares with Lunar New Year (2029: both on 13-14 Feb).
+// HOLIDAY so it wins if a seasonal holiday falls on the same day.
 export default {
     config: {
         id: StyleIdEnum.VALENTINES_DAY,
@@ -14,7 +14,7 @@ export default {
             [LanguageEnum.DE]: "Valentinstag",
             [LanguageEnum.PT]: "Dia dos Namorados",
         }),
-        windows: [{ from: { month: 2, day: 12 }, to: { month: 2, day: 14 } }],
+        windows: [{ from: { month: 2, day: 14 }, to: { month: 2, day: 14 } }],
         priority: StylePriorityEnum.HOLIDAY,
         theme: {
             accentColor: 0xff4d6d,
