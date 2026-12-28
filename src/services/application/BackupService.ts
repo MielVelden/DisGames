@@ -13,6 +13,7 @@ const MARKER_FILE = '.backup-target';
 const FILE_PREFIX = 'disgames-';
 const FILE_SUFFIX = '.sql.gz';
 const RETENTION_COUNT = 14;
+const MAX_BACKUP_AGE_HOURS = 26;
 const BACKUP_FILE_PATTERN = /^disgames-[\d-]+T[\d-]+Z\.sql\.gz$/;
 
 export class BackupService extends Service {
@@ -46,6 +47,22 @@ export class BackupService extends Service {
         } finally {
             this.isRunning = false;
         }
+    }
+
+    public async assertRecentBackupAsync(): Promise<void> {
+        const directory = path.resolve(getConfigValue(EnvConfigEnum.BACKUP_DIR));
+        this.assertBackupTarget(directory);
+
+        const latest = (await this.getBackupFilesAsync(directory)).pop();
+        const modifiedAt = latest ? (await fs.promises.stat(path.join(directory, latest))).mtimeMs : 0;
+        if (Date.now() - modifiedAt > MAX_BACKUP_AGE_HOURS * 60 * 60 * 1000)
+            throw new Error(`No database backup in the last ${MAX_BACKUP_AGE_HOURS} hours in '${directory}'.`);
+    }
+
+    // Oldest first, because the timestamps in the names sort chronologically
+    private async getBackupFilesAsync(directory: string): Promise<string[]> {
+        const files = await fs.promises.readdir(directory);
+        return files.filter(file => BACKUP_FILE_PATTERN.test(file)).sort();
     }
 
     // Without this check an unmounted drive would silently fill the disk underneath the mount point
@@ -99,13 +116,7 @@ export class BackupService extends Service {
     }
 
     private async removeOldBackupsAsync(directory: string): Promise<void> {
-        const files = await fs.promises.readdir(directory);
-
-        // Timestamps in the name sort chronologically
-        const expired = files
-            .filter(file => BACKUP_FILE_PATTERN.test(file))
-            .sort()
-            .slice(0, -RETENTION_COUNT);
+        const expired = (await this.getBackupFilesAsync(directory)).slice(0, -RETENTION_COUNT);
 
         for (const file of expired) {
             await fs.promises.rm(path.join(directory, file), { force: true });
